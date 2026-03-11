@@ -1,0 +1,46 @@
+<!-- User Status Component Template -->
+<div class="user-status-container" *ngIf="user">
+  <div class="status-header">
+    <h3>User Status</h3>
+  </div>
+  
+  <div class="status-display">
+    <div class="status-indicator" [class]="getStatusClass()">
+      <span class="status-icon">{{ getStatusIcon() }}</span>
+      <div class="status-info">
+        <span class="status-text">{{ getStatusText() }}</span>
+        <span class="user-name-status">{{ user.name }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="status-controls">
+    <button 
+      class="toggle-btn"
+      [class.online]="user.isOnline"
+      [class.offline]="!user.isOnline"
+      [disabled]="isToggling"
+      (click)="toggleStatus()"
+      [attr.aria-label]="getToggleButtonText()"
+    >
+      <span class="btn-icon">{{ user.isOnline ? '🌙' : '🌞' }}</span>
+      <span class="btn-text">{{ getToggleButtonText() }}</span>
+      <span class="btn-loading" *ngIf="isToggling">⏳</span>
+    </button>
+  </div>
+
+  <div class="status-info-panel">
+    <div class="info-item">
+      <strong>Last Updated:</strong>
+      <span>Just now</span>
+    </div>
+    <div class="info-item">
+      <strong>Status Duration:</strong>
+      <span>{{ user.isOnline ? 'Active now' : 'Recently active' }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="error-message" *ngIf="!user">
+  <p>⚠️ Unable to load user status</p>
+</div>

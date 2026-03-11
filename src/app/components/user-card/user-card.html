@@ -1,0 +1,37 @@
+<!-- User Card Component Template -->
+<div class="user-card" *ngIf="user">
+  <div class="user-card-header">
+    <img 
+      [src]="user.profilePicture" 
+      [alt]="user.name + ' profile picture'"
+      class="profile-picture"
+      onerror="this.src='https://via.placeholder.com/150/CCCCCC/FFFFFF?text=User'"
+    />
+    <div class="user-basic-info">
+      <h2 class="user-name">{{ getDisplayName() }}</h2>
+      <p class="user-age">{{ getAgeText() }}</p>
+      <p class="user-job-title" *ngIf="user.jobTitle">{{ user.jobTitle }}</p>
+    </div>
+  </div>
+  
+  <div class="user-card-body">
+    <div class="user-detail">
+      <strong>📧 Email:</strong>
+      <a [href]="'mailto:' + user.email" class="user-email">{{ user.email }}</a>
+    </div>
+    
+    <div class="user-detail" *ngIf="user.location">
+      <strong>📍 Location:</strong>
+      <span class="user-location">{{ user.location }}</span>
+    </div>
+    
+    <div class="user-detail">
+      <strong>🆔 User ID:</strong>
+      <span class="user-id">{{ user.id }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="error-message" *ngIf="!user">
+  <p>⚠️ User information is not available</p>
+</div>

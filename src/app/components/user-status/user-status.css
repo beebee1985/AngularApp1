@@ -1,0 +1,213 @@
+/* User Status Component Styles */
+
+.user-status-container {
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 16px;
+  color: white;
+  max-width: 400px;
+  box-shadow: 0 8px 25px rgba(116, 185, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.user-status-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(116, 185, 255, 0.4);
+}
+
+.status-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.status-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.status-display {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.status-indicator.online {
+  animation: pulseOnline 2s infinite;
+}
+
+.status-indicator.offline {
+  opacity: 0.8;
+}
+
+@keyframes pulseOnline {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.status-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.status-info {
+  flex: 1;
+}
+
+.status-text {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.user-name-status {
+  display: block;
+  font-size: 14px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.status-controls {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  min-width: 180px;
+  margin: 0 auto;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.toggle-btn:active {
+  transform: translateY(0);
+}
+
+.toggle-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.toggle-btn.online {
+  background: linear-gradient(135deg, #00b894, #00a085);
+  border-color: #00d2a0;
+}
+
+.toggle-btn.offline {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  border-color: #e55a4e;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.btn-text {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-loading {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.status-info-panel {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.info-item strong {
+  opacity: 0.9;
+}
+
+.info-item span {
+  font-weight: 500;
+}
+
+.error-message {
+  background: #e74c3c;
+  color: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .user-status-container {
+    margin: 8px;
+    padding: 16px;
+  }
+  
+  .status-indicator {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .toggle-btn {
+    min-width: auto;
+    width: 100%;
+  }
+  
+  .status-info-panel {
+    gap: 12px;
+  }
+  
+  .info-item {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+}

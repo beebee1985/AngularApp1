@@ -1,0 +1,84 @@
+<!-- User Bio Component Template -->
+<div class="user-bio-container" *ngIf="user">
+  <div class="bio-header">
+    <h3>About {{ user.name }}</h3>
+    <button 
+      class="edit-btn"
+      *ngIf="!isEditing"
+      (click)="startEditing()"
+      aria-label="Edit bio"
+    >
+      ✏️ Edit
+    </button>
+  </div>
+
+  <!-- Display Mode -->
+  <div class="bio-display" *ngIf="!isEditing">
+    <div class="bio-content">
+      <p class="bio-text" [class.empty]="!user.bio">
+        {{ user.bio || 'No bio available. Click Edit to add one!' }}
+      </p>
+    </div>
+    <div class="bio-stats">
+      <span class="stat">Words: {{ getWordCount() }}</span>
+      <span class="stat">Characters: {{ getCharCount() }}</span>
+    </div>
+  </div>
+
+  <!-- Edit Mode -->
+  <div class="bio-edit" *ngIf="isEditing">
+    <div class="edit-form">
+      <label for="bio-textarea" class="visually-hidden">Edit bio</label>
+      <textarea
+        id="bio-textarea"
+        class="bio-textarea"
+        [(ngModel)]="editedBio"
+        (keydown)="onKeyDown($event)"
+        placeholder="Tell us about yourself..."
+        maxlength="500"
+        rows="6"
+        [disabled]="isSaving"
+      ></textarea>
+      
+      <div class="edit-stats">
+        <div class="stats-left">
+          <span class="stat">Words: {{ getWordCount() }}</span>
+          <span class="stat">Characters: {{ getCharCount() }}/500</span>
+        </div>
+        <div class="stats-right" [class.invalid]="!isBioValid()">
+          {{ isBioValid() ? '✅ Valid' : '❌ Invalid' }}
+        </div>
+      </div>
+      
+      <div class="edit-controls">
+        <button 
+          class="save-btn"
+          (click)="saveBio()"
+          [disabled]="!hasChanges() || !isBioValid() || isSaving"
+          [class.saving]="isSaving"
+        >
+          <span *ngIf="!isSaving">💾 Save</span>
+          <span *ngIf="isSaving">⏳ Saving...</span>
+        </button>
+        
+        <button 
+          class="cancel-btn"
+          (click)="cancelEditing()"
+          [disabled]="isSaving"
+        >
+          ❌ Cancel
+        </button>
+      </div>
+      
+      <div class="edit-help">
+        <small>
+          💡 Tips: Use Ctrl+Enter to save, Escape to cancel
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="error-message" *ngIf="!user">
+  <p>⚠️ Unable to load user bio</p>
+</div>
